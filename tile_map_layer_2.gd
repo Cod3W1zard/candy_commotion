@@ -15,7 +15,9 @@ class Room:
 
 func populate() -> Array[Array]:
 	var rooms: Array[Array]
+	rooms.resize(5)
 	for x in range(5):
+		rooms[x].resize(4)
 		for y in range(4):
 			rooms[x][y] =  Room.new(x, y)
 	return rooms
