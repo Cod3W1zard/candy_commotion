@@ -3,6 +3,7 @@ extends TileMapLayer
 class Room:
 	var wallBools: Dictionary
 	var pos: Vector2
+	var visited: bool
 	
 	func _init(x: int, y: int) -> void:
 		wallBools = {
@@ -12,6 +13,7 @@ class Room:
 			"West": false
 			}
 		pos = Vector2(x, y)
+		visited = false
 
 func populate() -> Array[Array]:
 	var rooms: Array[Array]
@@ -23,8 +25,13 @@ func populate() -> Array[Array]:
 	return rooms
 
 func dfs(rooms: Array[Array]) -> void:
-	pass
-
+	var pos: Vector2 = Vector2(2,3)
+	var current: Room = rooms[pos.x][pos.y]
+	var stack: Array = []
+	current.visited = true
+	
+	
+	
 func visualHalls(rooms) -> void:
 	pass
 
