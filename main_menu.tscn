@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bq23x1g4yk8sq"]
+
+[ext_resource type="Script" uid="uid://dde8gdc710jvg" path="res://main_menu.gd" id="1_7vrkn"]
+[ext_resource type="Texture2D" uid="uid://bk3hn77ullqfs" path="res://pixel-art-illustration-halloween-background-pixelated-grave-inside-scary-horror-grave-background-pixelated-for-the-pixel-art-game-and-icon-for-website-and-video-game-old-school-retro-vector.jpg" id="2_fu7sn"]
+
+[node name="Control" type="Control" unique_id=1968288904]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7vrkn")
+
+[node name="ExitButton" type="Button" parent="." unique_id=547156788]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 425.0
+offset_right = 850.0
+offset_bottom = 528.0
+text = "Exit"
+
+[node name="JoinButton" type="Button" parent="." unique_id=853604353]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 300.0
+offset_right = 836.0
+offset_bottom = 402.0
+text = "Join"
+
+[node name="HostButton" type="Button" parent="." unique_id=1703405101]
+propagate_maximum_size = true
+layout_mode = 0
+offset_left = 250.0
+offset_top = 175.0
+offset_right = 836.0
+offset_bottom = 277.0
+text = "Host multiplayer
+"
+
+[node name="ConnectButton" type="Button" parent="." unique_id=110540536]
+visible = false
+layout_mode = 0
+offset_left = 250.0
+offset_top = 357.0
+offset_right = 836.0
+offset_bottom = 459.0
+text = "Connect"
+
+[node name="PixelArtIllustrationHalloweenBackgroundPixelatedGraveInsideScaryHorrorGraveBackgroundPixelatedForThePixelArtGameAndIconForWebsiteAndVideoGameOldSchoolRetroVector" type="Sprite2D" parent="." unique_id=1329783976]
+z_index = -1
+position = Vector2(572.5, 326)
+scale = Vector2(1.0276786, 0.93142855)
+texture = ExtResource("2_fu7sn")
+
+[node name="IPBox" type="LineEdit" parent="." unique_id=410208659]
+visible = false
+layout_mode = 0
+offset_left = 250.0
+offset_top = 300.0
+offset_right = 821.0
+offset_bottom = 369.0
+
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="JoinButton" to="." method="_on_join_button_pressed"]
+[connection signal="pressed" from="HostButton" to="." method="_on_host_button_pressed"]
+[connection signal="pressed" from="ConnectButton" to="." method="_on_connect_button_pressed"]
+[connection signal="text_submitted" from="IPBox" to="." method="_on_ip_box_text_submitted"]
