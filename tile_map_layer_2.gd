@@ -90,10 +90,18 @@ func addHall(coordCombo: String) -> void:
 	var hallway: Node = get_node("../Hallways/" + coordCombo)
 	hallway.hide()
 	hallway.collision_enabled = false
+	
+func reset_hallways() -> void:
+	var hallways: Array = $"../Hallways".get_children()
+	for hallway in hallways:
+		hallway.show()
+		hallway.collision_enabled = true
 
 func _ready():
 	var rooms: Array[Array] = populate()
+	reset_hallways()
 	dfs(rooms)
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	pass
